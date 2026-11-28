@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiLab — 像质分析系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/learning.css">
+    <script src="js/vendor/marked.umd.js"></script>
+</head>
+<body>
+
+    <!-- ═══ 开场动画 ═══ -->
+    <div id="splash" class="splash">
+        <div class="splash-inner">
+            <div class="splash-logo">
+                <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5">
+                    <circle cx="24" cy="24" r="18"/>
+                    <circle cx="24" cy="24" r="10"/>
+                    <circle cx="24" cy="24" r="3"/>
+                    <line x1="24" y1="2" x2="24" y2="8"/>
+                    <line x1="24" y1="40" x2="24" y2="46"/>
+                    <line x1="2" y1="24" x2="8" y2="24"/>
+                    <line x1="40" y1="24" x2="46" y2="24"/>
+                </svg>
+            </div>
+            <h1 class="splash-title">OptiLab</h1>
+            <p class="splash-subtitle">像质分析系统</p>
+            <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- ═══ 主界面 ═══ -->
+    <div class="container" id="main-app" style="opacity:0">
+
+        <!-- ═══ 上传区 ═══ -->
+        <section id="upload-section" class="section glass">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5">
+                        <circle cx="24" cy="24" r="14"/>
+                        <circle cx="24" cy="24" r="7"/>
+                        <circle cx="24" cy="24" r="2"/>
+                    </svg>
+                </div>
+                <h1 class="brand-title">OptiLab</h1>
+                <p class="brand-subtitle">光学像质分析系统</p>
+                <div class="brand-divider"></div>
+            </div>
+
+            <a class="learning-entry" href="/learn"><div><strong>第一次接触像质测评？</strong><p>认识六类指标与测量原理，跟随小光开始学习。</p></div><span>进入学习中心 ↗</span></a>
+
+            <div class="conversation-panel">
+                <div class="workspace-label">对话记录</div>
+                <div id="conversation" class="conversation" aria-label="任务对话" aria-live="polite">
+                    <div class="work-message assistant-message"><p>告诉我你的分析目标，我会检查材料、调用工具并核验结果。需要补充信息时，我会在这里询问你。</p></div>
+                </div>
+            </div>
+            <div class="composer">
+            <div class="workspace-label">输入消息</div>
+            <!-- 拖放上传区 -->
+            <div id="drop-zone" class="drop-zone">
+                <svg class="drop-zone-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <rect x="6" y="10" width="36" height="28" rx="3"/>
+                    <circle cx="18" cy="22" r="4"/>
+                    <path d="M6 34 l12-10 6 5 12-12 6 6" stroke-linejoin="round"/>
+                    <path d="M30 15 v-5 h5 M30 10 l5 5" stroke-linecap="round"/>
+                </svg>
+                <p class="drop-text">拖拽图片到此处</p>
+                <input type="file" id="file-input" accept="image/*" multiple hidden>
+                <div class="drop-zone-actions">
+                    <button type="button" class="btn-small" id="pick-file-btn">上传图片</button>
+                    <button type="button" class="btn-small" id="pick-folder-btn">上传文件夹</button>
+                </div>
+            </div>
+
+            <!-- 图片预览 -->
+            <div id="image-preview" hidden></div>
+
+            <!-- 快捷分析建议 -->
+            <div class="suggested-prompts">
+                <span class="suggested-prompt" data-prompt="测试这张图的清晰度和分辨率">测清晰度</span>
+                <span class="suggested-prompt" data-prompt="分析色彩准确性">查色彩</span>
+                <span class="suggested-prompt" data-prompt="全面分析这张图片的所有指标">全面检测</span>
+                <span class="suggested-prompt" data-prompt="检查白平衡和色偏">查白平衡</span>
+                <span class="suggested-prompt" data-prompt="分析畸变">测畸变</span>
+            </div>
+
+            <!-- 输入区 -->
+            <div class="prompt-row message-input-box">
+                <label for="prompt-input">目标或回复</label>
+                <textarea id="prompt-input" rows="3"
+                          placeholder="在这里描述分析目标，或回复智能体的问题…"></textarea>
+                <span class="input-hint">Enter 发送 · Shift + Enter 换行</span>
+            </div>
+
+            <div class="actions-row">
+                <button id="analyze-btn" class="btn-primary"><span class="btn-text">发送</span></button>
+                <button id="params-show-btn" class="btn-small">高级工具</button>
+                <button id="stop-task-btn" class="btn-small" hidden>停止执行</button>
+                <button id="new-task-btn" class="btn-small">新任务</button>
+            </div>
+            </div>
+        </section>
+        <dialog id="advanced-dialog" class="advanced-dialog" aria-labelledby="advanced-title">
+            <div id="params-panel" class="params-panel">
+                <div class="advanced-header">
+                    <div><h2 id="advanced-title">高级工具</h2><p>控制工具选择、运行方式和分析参数</p></div>
+                    <button id="params-toggle-btn" class="advanced-close" type="button" aria-label="关闭">&times;</button>
+                </div>
+                <section class="advanced-section">
+                    <div class="advanced-section-title">工具选择方式</div>
+                    <div class="mode-switch" role="radiogroup" aria-label="工具选择方式">
+                        <label><input type="radio" name="tool-mode" value="auto" checked><span>智能体自动选择<small>根据目标和图片决定</small></span></label>
+                        <label><input type="radio" name="tool-mode" value="manual"><span>手动指定工具<small>只运行勾选的项目</small></span></label>
+                    </div>
+                </section>
+                <section class="advanced-section">
+                    <div class="advanced-section-heading">
+                        <div><div class="advanced-section-title">分析工具</div><p id="tool-selection-hint">自动模式下，点击工具可查看和预设参数。</p></div>
+                        <span id="tool-selection-count" class="selection-count">自动选择</span>
+                    </div>
+                <div id="tool-selection" class="tool-selection"></div>
+                </section>
+                <section class="advanced-section parameter-section">
+                    <div class="advanced-section-heading">
+                        <div><div class="advanced-section-title">参数设置</div><p id="active-tool-name">选择上方工具查看参数</p></div>
+                        <button id="advanced-roi-btn" class="btn-small" type="button">框选 ROI</button>
+                    </div>
+                    <div id="params-fields" class="params-fields"></div>
+                </section>
+                <section class="advanced-section run-options">
+                    <label class="run-option"><input type="checkbox" id="offline-checkbox"><span><strong>离线运行</strong><small>不调用在线模型，使用本地规则和分析工具</small></span></label>
+                </section>
+                <div class="advanced-footer">
+                    <span id="advanced-summary">智能体自动选择工具</span>
+                    <div><button id="advanced-cancel-btn" class="btn-small" type="button">取消</button><button id="advanced-apply-btn" class="btn-primary advanced-apply" type="button">应用设置</button></div>
+                </div>
+            </div>
+        </dialog>
+
+
+    </div>
+
+    <!-- Toast 通知 -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ROI 选择浮层 -->
+    <div id="roi-overlay" class="roi-overlay" hidden>
+        <div class="roi-toolbar">
+            <span class="roi-toolbar-title">框选感兴趣区域 (ROI)</span>
+            <span class="roi-toolbar-hint" id="roi-hint">在图片上拖拽绘制矩形</span>
+            <div class="roi-toolbar-actions">
+                <button id="roi-clear-btn" class="roi-btn">清除全部</button>
+                <button id="roi-cancel-btn" class="roi-btn">取消</button>
+                <button id="roi-confirm-btn" class="roi-btn roi-btn-primary">确认选区</button>
+            </div>
+        </div>
+        <div class="roi-canvas-wrap">
+            <canvas id="roi-canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/roi-canvas.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

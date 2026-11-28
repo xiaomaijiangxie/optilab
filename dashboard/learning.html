@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>像质学习中心 · OptiLab</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/learning.css">
+  <script src="/js/learning.js" defer></script>
+</head>
+<body class="learning-page">
+  <a class="lc-skip" href="#module-grid">跳到学习模块</a>
+  <main class="lc-shell">
+    <header class="lc-nav">
+      <a class="lc-wordmark" href="/" aria-label="OptiLab 测评首页">OptiLab<span>像质学习中心</span></a>
+      <nav aria-label="学习导航"><button type="button" class="lc-button lc-quiet" id="tutorial-open">新手教程</button><a class="lc-button lc-return" href="/">返回像质测评 <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <section class="lc-hero" aria-labelledby="learning-title">
+      <div class="lc-eyebrow">LEARN THE IMAGE. UNDERSTAND THE LIGHT.</div>
+      <h1 id="learning-title">像质学习中心</h1>
+    </section>
+    <section class="lc-welcome" aria-label="小光导学">
+      <span class="lc-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2"/></svg></span>
+      <div><strong>你好，我是小光。</strong><p>选一个模块开始了解；需要操作指南时，点击「新手教程」，或在对话中回复「教程」。</p></div>
+      <button type="button" class="lc-button" id="welcome-chat">向小光提问</button>
+    </section>
+    <div class="lc-toolbar">
+      <div class="lc-search-wrap"><label class="lc-sr" for="learning-search">搜索模块或名词</label><input id="learning-search" type="search" placeholder="搜索名词，如 MTF、Gamma…" autocomplete="off"><button type="button" id="search-clear" aria-label="清除搜索" hidden>×</button></div>
+    </div>
+    <p class="lc-sr" id="search-status" aria-live="polite"></p>
+    <section id="module-grid" class="lc-grid" tabindex="-1" aria-label="六个像质学习模块"></section>
+    <div id="learning-empty" class="lc-empty" hidden><h3>没有找到相关模块或名词</h3><p>试试“清晰度”“色差”或“Gamma”，也可以清除搜索查看全部模块。</p><button type="button" class="lc-button" id="empty-clear">查看全部模块</button></div>
+    <div id="learning-error" class="lc-empty" hidden role="alert">学习资料暂未加载成功。<button type="button" class="lc-button" id="content-retry">重新加载</button></div>
+    <footer class="lc-footer"><span>OptiLab · 光学像质分析与学习</span></footer>
+  </main>
+
+  <dialog id="term-dialog" class="lc-drawer" aria-labelledby="term-title">
+    <header class="lc-panel-head"><span id="term-module" class="lc-eyebrow"></span><button type="button" class="lc-close" id="term-close" aria-label="关闭名词解释">×</button></header>
+    <div class="lc-term-body"><p class="lc-kicker">关键名词</p><h2 id="term-title"></h2><p id="term-definition" class="lc-definition"></p><section class="lc-core-visual"><h3>核心图解</h3><figure><a id="term-visual-link" target="_blank" rel="noopener noreferrer"><img id="term-visual" width="896" height="576" alt=""></a><span class="lc-visual-label">教学示意 · 点击放大</span><figcaption id="term-caption"></figcaption></figure></section><section><h3>延伸阅读</h3><div id="term-sources" class="lc-sources"></div></section></div>
+    <footer class="lc-term-footer"><button type="button" class="lc-button lc-primary" id="term-ask">向小光追问</button><button type="button" class="lc-button lc-quiet" id="term-done">返回模块</button></footer>
+  </dialog>
+
+  <dialog id="tutorial-dialog" class="lc-tutorial" aria-labelledby="tutorial-title">
+    <header class="lc-panel-head"><div><p class="lc-eyebrow">GETTING STARTED</p><h2 id="tutorial-title">从这里开始</h2></div><button type="button" class="lc-close" id="tutorial-close" aria-label="关闭新手教程">×</button></header>
+    <div class="lc-tabs" role="tablist" aria-label="教程类型"><button type="button" role="tab" id="guide-learning" aria-controls="tutorial-steps" aria-selected="true">学习中心怎么用</button><button type="button" role="tab" id="guide-measure" aria-controls="tutorial-steps" aria-selected="false" tabindex="-1">测评软件怎么用</button></div>
+    <div id="tutorial-steps" role="tabpanel" aria-labelledby="guide-learning"></div>
+    <footer class="lc-tutorial-footer"><p id="tutorial-note"></p><button type="button" class="lc-button lc-primary" id="tutorial-action">开始认识模块</button></footer>
+  </dialog>
+
+  <button type="button" class="lc-assistant-launch" id="assistant-launch" aria-controls="assistant-panel" aria-expanded="false"><span class="lc-mini-mark" aria-hidden="true">光</span>问问小光</button>
+  <aside id="assistant-panel" class="lc-assistant" aria-labelledby="assistant-title" hidden>
+    <header class="lc-panel-head"><div class="lc-assistant-brand"><span class="lc-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="7"/><circle cx="24" cy="24" r="2"/></svg></span><div><h2 id="assistant-title">小光 · 学习助手</h2><p>概念讲解与使用指导</p></div></div><button type="button" class="lc-close" id="assistant-close" aria-label="收起小光">×</button></header>
+    <div id="assistant-context" class="lc-chat-context">当前主题：像质学习入门</div>
+    <div id="learning-chat" class="lc-chat-messages" role="log" aria-label="学习对话" aria-live="polite"></div>
+    <div class="lc-chat-shortcuts"><button type="button" id="chat-guide">新手教程</button><button type="button" id="chat-example">举个例子</button><button type="button" id="chat-clear">清空对话</button></div>
+    <form id="learning-chat-form"><label class="lc-sr" for="learning-question">向小光提问</label><textarea id="learning-question" maxlength="2000" rows="2" placeholder="输入学习问题，或回复“教程”…"></textarea><div class="lc-chat-send"><span id="chat-status" role="status">Enter 发送 · Shift + Enter 换行</span><button type="submit" class="lc-button lc-primary" id="learning-send">发送</button></div></form>
+    <p class="lc-chat-disclaimer">模型解释供学习参考，重要结论请核对课程资料。</p>
+  </aside>
+</body>
+</html>
