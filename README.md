@@ -56,7 +56,12 @@ python -m venv .venv
 
 ## 可选：配置在线模型
 
-未配置 API 时，仍可使用本地分析工具、本地意图识别、知识卡片和教程；教学问答及报告可使用本地回退。需要在线文本或视觉模型时，将 `.env.example` 复制为 `.env`，按文件中的变量填写自己的服务配置，然后重启服务。
+在线模型需要自行申请并配置 API，仓库不提供 API 密钥：
+
+- **LLM（文本大模型）**：用于理解文本需求、教学问答及生成报告。模板中的 `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL` 和 `DEEPSEEK_MODEL` 分别填写密钥、服务地址和模型名。
+- **VLM（视觉语言模型）**：用于需要在线视觉理解的功能。模板中的 `ALIYUN_COMPAT_VLM_API_KEY`、`ALIYUN_COMPAT_VLM_BASE_URL` 和 `ALIYUN_COMPAT_VLM_MODEL` 分别填写密钥、兼容接口地址和模型名。
+
+未配置 API 时，仍可使用本地分析工具、本地意图识别、知识卡片和教程；教学问答及报告可使用本地回退。将 `.env.example` 复制为 `.env`，按所用服务填写配置，然后重启服务：
 
 ```powershell
 Copy-Item .env.example .env
